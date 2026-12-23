@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeIQ | AI Resume Analyzer</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="app-container">
+
+    <header class="navbar">
+        <div class="logo">
+            <div class="logo-icon">R</div>
+            <span>Resume<span class="highlight">IQ</span></span>
+        </div>
+        <div class="nav-tag">
+            <span class="status-dot"></span>
+            AI Powered Analysis
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <section class="hero">
+            <span class="eyebrow">SMART CAREER TOOL</span>
+            <h1>Make your resume<br><span>stand out.</span></h1>
+            <p>Get intelligent AI-powered feedback on your resume. Discover your strengths, identify skill gaps and improve your career opportunities.</p>
+        </section>
+
+        <section class="upload-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>Analyze your resume</h2>
+                    <p>Upload your PDF resume and enter your target job details.</p>
+                </div>
+                <div class="document-icon">PDF</div>
+            </div>
+
+            <form id="resume-form">
+
+                <label for="resume-file" class="drop-zone" id="drop-zone">
+                    <div class="upload-icon">↑</div>
+                    <h3>Drop your resume here</h3>
+                    <p>or <span>browse files</span> from your device</p>
+                    <small>PDF files only · Maximum 5 MB</small>
+                    <input type="file" id="resume-file" accept=".pdf,application/pdf" hidden required>
+                </label>
+
+                <div id="file-info" class="file-info hidden">
+                    <span>📄</span>
+                    <span id="file-name"></span>
+                    <button type="button" id="remove-file">✕</button>
+                </div>
+
+                <div class="job-description-section">
+
+                    <div class="job-heading">
+                        <div class="job-icon">💼</div>
+
+                        <div class="job-heading-text">
+                            <h3>Target Job Details</h3>
+                            <p>Tell us about the position you want to apply for.</p>
+                        </div>
+
+                        <span class="required-tag">REQUIRED *</span>
+                    </div>
+
+                    <label for="job-description">Job Description</label>
+
+                    <textarea
+                        id="job-description"
+                        name="job_description"
+                        placeholder="Paste the complete job description here...
+
+Example:
+
+We are looking for a Python Developer.
+
+Required Skills:
+• Python
+• SQL
+• Flask
+• REST APIs
+• Database Management
+
+Responsibilities:
+• Develop Python applications.
+• Build and integrate REST APIs.
+• Work with databases."
+                        rows="9"
+                        required></textarea>
+
+                    <div class="job-footer">
+                        <span>✨ AI-powered job matching</span>
+                        <span id="char-count">0 characters</span>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="analyze-btn" class="analyze-btn">
+                    Analyze My Resume <span>→</span>
+                </button>
+
+            </form>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <h3>Analyzing your resume...</h3>
+                <p>Gemini AI is reviewing your skills and job requirements.</p>
+            </div>
+
+            <div id="error-message" class="error-message hidden"></div>
+        </section>
+
+        <section id="result" class="results hidden">
+
+            <div class="result-header">
+                <div>
+                    <span class="eyebrow">AI ANALYSIS REPORT</span>
+                    <h2>Your Resume Insights</h2>
+                </div>
+                <span class="result-badge">Analysis Complete</span>
+            </div>
+
+            <div class="score-card">
+                <div class="score-circle" id="score-circle">
+                    <div><span id="r-score">0</span><small>/100</small></div>
+                </div>
+                <div class="score-info">
+                    <h3>Overall Resume Score</h3>
+                    <p id="score-feedback"></p>
+                </div>
+            </div>
+
+            <div class="score-card">
+                <div class="score-circle match-circle" id="match-circle">
+                    <div><span id="r-match-score">0</span><small>%</small></div>
+                </div>
+                <div class="score-info">
+                    <h3>Job Description Match</h3>
+                    <p id="match-feedback"></p>
+                </div>
+            </div>
+
+            <div class="candidate-card">
+                <span class="result-label">CANDIDATE NAME</span>
+                <h3 id="r-name">-</h3>
+                <span class="result-label">RESUME SUMMARY</span>
+                <p id="r-summary">-</p>
+            </div>
+
+            <div class="analysis-grid">
+                <div class="result-card">
+                    <h3>✓ Skills Identified</h3>
+                    <div id="r-skills" class="skill-list"></div>
+                </div>
+                <div class="result-card">
+                    <h3>! Areas to Improve</h3>
+                    <ul id="r-weak"></ul>
+                </div>
+            </div>
+
+            <div class="analysis-grid">
+                <div class="result-card">
+                    <h3>✓ Matched Skills</h3>
+                    <div id="r-matched-skills" class="skill-list"></div>
+                </div>
+                <div class="result-card">
+                    <h3>! Missing Skills</h3>
+                    <div id="r-missing-skills" class="skill-list"></div>
+                </div>
+            </div>
+
+            <div class="suggestions-card">
+                <h3>Personalized Recommendations</h3>
+                <ul id="r-suggestions"></ul>
+            </div>
+
+            <button type="button" class="reset-btn" id="reset-btn">
+                Analyze Another Resume ↗
+            </button>
+
+        </section>
+
+        <footer>
+            <p>Powered by Gemini AI · Built with FastAPI</p>
+            <p>© 2026 ResumeIQ. Smart insights for your career.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>
